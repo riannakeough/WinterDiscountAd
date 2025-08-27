@@ -1,0 +1,307 @@
+/* ---------- App.css (full) ---------- */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  position: relative; /* required for overlay */
+  background: linear-gradient(
+    135deg,
+    #6e0b0f,
+    #8b141b,
+    #b51f26,
+    #d9474b
+  );
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Animated snowflake background (hero) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('./myassets/snowflake.png');
+  background-repeat: repeat;       /* keeps multiple snowflakes */
+  background-size: 800px 400px;   /* makes each snowflake bigger */
+  opacity: 0.6;                  /* adjust for subtlety */
+  pointer-events: none;
+  z-index: 0;
+  animation: snowFall 22s linear infinite;
+}
+
+/* Controls layering so content sits above snowflakes */
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* Keep hero heading white (explicit) */
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.8rem; /* try larger */
+}
+.hero-subtext {
+  font-size: 2.2rem; /* make bigger*/
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+
+
+/* Logo */
+.hero-logo {
+  max-width: 200px;
+  width: 50%;
+  height: auto;
+  margin-bottom: 20px;
+  opacity: 1;
+  filter: brightness(1.12);
+}
+
+/* hero small subtext - force normal */
+.hero-subtext {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-style: normal !important;
+  color: #f0f0f0;
+}
+
+/* CTA Buttons - BOTH buttons match outline style */
+.cta-buttons {
+  margin: 20px 0;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  margin: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+/* hover effect – subtle fill and lift */
+.btn-primary:hover,
+.btn-secondary:hover {
+  background-color: rgba(255,255,255,0.16);
+  transform: translateY(-3px);
+}
+
+/* ---------- Services Section ---------- */
+.services {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #888888; /* darker gray behind boxes */
+}
+
+.services h2 {
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.service-card {
+  background: #fff; /* still white cards */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.service-photo {
+  width: 100%;
+  height: 250px; /* taller boxes you requested */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 15px;
+  transition: transform 0.3s ease;
+}
+
+.service-photo:hover {
+  transform: scale(1.03);
+}
+
+/* ---------- Testimonials Section ---------- */
+.testimonials {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fff;
+}
+
+.testimonial-card {
+  margin: 20px auto;
+  max-width: 600px;
+  font-style: italic;
+}
+
+.testimonial-controls button {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  margin: 0 10px;
+  color: #7b1113;
+}
+
+/* ---------- Contact Section (same ombre + snowflakes) ---------- */
+.contact {
+  position: relative; /* needed for ::before */
+  padding: 60px 20px;
+  background: linear-gradient(
+    135deg,
+    #6e0b0f,
+    #8b141b,
+    #b51f26,
+    #d9474b
+  );
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* animated snowflakes for contact using ::before */
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('./myassets/snowflake.png');
+  background-repeat: repeat;
+  background-size: 800px 400px;     /* slightly smaller snowflakes */
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+  animation: snowFall 26s linear infinite;
+}
+
+/* ensure form and pretitle sit above snowflake overlay */
+.contact-pretitle,
+.contact-form {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-pretitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  margin: auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  transition: box-shadow 0.2s ease, transform 0.12s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.contact-form button {
+  margin-top: 8px;
+  padding: 12px;
+  background-color: #7b1113;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.contact-form button:hover {
+  background-color: #a51e2c;
+  transform: translateY(-2px);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #333;
+  color: #eee;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ---------- Snow animation keyframes ---------- */
+@keyframes snowFall {
+  0% { background-position: 0 -200px; }
+  50% { background-position: 100px 300px; } /* gentle horizontal sway */
+  100% { background-position: 0 800px; }
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 15px;
+  }
+  .hero-logo {
+    width: 120%;
+    max-width: 250px;
+  }
+  .service-photo { height: 220px; }
+  .contact-form { max-width: 320px; }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 40px 10px;
+  }
+  .hero-logo {
+    width: 100%;
+    max-width: 200px;
+
+  }
+  .service-photo { height: 200px; }
+  .cta-buttons { flex-direction: column; gap: 8px; }
+}
